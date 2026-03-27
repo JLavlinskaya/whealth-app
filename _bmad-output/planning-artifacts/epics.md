@@ -76,59 +76,59 @@ This document provides the complete epic and story breakdown for whealth-app, de
 
 | FR | Epic | Description |
 |---|---|---|
-| FR1 | Epic 9 | Upload PDF |
-| FR2 | Epic 9 | Extract text from PDF |
-| FR3 | Epic 9 | State machine parser with year tracking |
-| FR4 | Epic 9 | Parse year-less date ranges |
-| FR5 | Epic 9 | Parse cross-year ranges |
-| FR6 | Epic 9 | Parse ongoing cycles ("Started") |
-| FR7 | Epic 9 | Handle floating year column |
-| FR8 | Epic 10 | Review table display |
-| FR9 | Epic 10 | Edit period length |
-| FR10 | Epic 10 | Edit cycle end date |
-| FR11 | Epic 10 | Live recalculation |
-| FR12 | Epic 10 | Delete rows |
-| FR13 | Epic 10 | Status indicators |
-| FR14 | Epic 10 | Ongoing rows non-editable cycle end |
-| FR15 | Epic 11 | Confirm import |
-| FR16 | Epic 11 | Compute period days |
-| FR17 | Epic 11 | Detect conflicts |
-| FR18 | Epic 11 | Per-conflict popup |
-| FR19 | Epic 11 | Add-only merge |
-| FR20 | Epic 11 | Write to `whealth-marked-days` |
-| FR21 | Epic 11 | Dispatch `MARKED_DAYS_CHANGED_EVENT` |
-| FR22 | Epic 9 | ImportedCycle 3-field model |
-| FR23 | Epic 9 | Derive periodEnd |
-| FR24 | Epic 12 | Store import metadata |
-| FR25 | Epic 12 | Remove `whealth-cycle-history` |
-| FR26 | Epic 11 | Trigger derivation pipeline |
-| FR27 | Epic 11 | Immediate UI refresh |
-| FR28 | Epic 12 | Export `whealth-marked-days` |
-| FR29 | Epic 12 | Import `whealth-marked-days` |
+| FR1 | Epic 18 | Upload PDF |
+| FR2 | Epic 18 | Extract text from PDF |
+| FR3 | Epic 18 | State machine parser with year tracking |
+| FR4 | Epic 18 | Parse year-less date ranges |
+| FR5 | Epic 18 | Parse cross-year ranges |
+| FR6 | Epic 18 | Parse ongoing cycles ("Started") |
+| FR7 | Epic 18 | Handle floating year column |
+| FR8 | Epic 19 | Review table display |
+| FR9 | Epic 19 | Edit period length |
+| FR10 | Epic 19 | Edit cycle end date |
+| FR11 | Epic 19 | Live recalculation |
+| FR12 | Epic 19 | Delete rows |
+| FR13 | Epic 19 | Status indicators |
+| FR14 | Epic 19 | Ongoing rows non-editable cycle end |
+| FR15 | Epic 20 | Confirm import |
+| FR16 | Epic 20 | Compute period days |
+| FR17 | Epic 20 | Detect conflicts |
+| FR18 | Epic 20 | Per-conflict popup |
+| FR19 | Epic 20 | Add-only merge |
+| FR20 | Epic 20 | Write to `whealth-marked-days` |
+| FR21 | Epic 20 | Dispatch `MARKED_DAYS_CHANGED_EVENT` |
+| FR22 | Epic 18 | ImportedCycle 3-field model |
+| FR23 | Epic 18 | Derive periodEnd |
+| FR24 | Epic 21 | Store import metadata |
+| FR25 | Epic 21 | Remove `whealth-cycle-history` |
+| FR26 | Epic 20 | Trigger derivation pipeline |
+| FR27 | Epic 20 | Immediate UI refresh |
+| FR28 | Epic 21 | Export `whealth-marked-days` |
+| FR29 | Epic 21 | Import `whealth-marked-days` |
 
 ## Epic List
 
-### Epic 9: Apple Health PDF Parsing Rewrite
+### Epic 18: Apple Health PDF Parsing Rewrite
 User can upload an Apple Health cycle history PDF and get correctly parsed cycle data with all edge cases handled (floating year, cross-year ranges, ongoing cycles).
 **FRs covered:** FR1, FR2, FR3, FR4, FR5, FR6, FR7, FR22, FR23
 
-### Epic 10: Import Review Table & Editing
+### Epic 19: Import Review Table & Editing
 User can review, edit, and clean up parsed cycle data in a fully interactive table before committing anything to the app.
 **FRs covered:** FR8, FR9, FR10, FR11, FR12, FR13, FR14
 
-### Epic 11: Import Merge & Conflict Resolution
+### Epic 20: Import Merge & Conflict Resolution
 User can confirm the reviewed import, resolve conflicts one at a time, and see the app update immediately with no manual refresh.
 **FRs covered:** FR15, FR16, FR17, FR18, FR19, FR20, FR21, FR26, FR27
 
-### Epic 12: Storage Cleanup & Data Portability
+### Epic 21: Storage Cleanup & Data Portability
 User has a clean single source of truth with no legacy data drift, and can export/import their data for backup or device transfer.
 **FRs covered:** FR24, FR25, FR28, FR29
 
-## Epic 9: Apple Health PDF Parsing Rewrite
+## Epic 18: Apple Health PDF Parsing Rewrite
 
 User can upload an Apple Health cycle history PDF and get correctly parsed cycle data with all edge cases handled (floating year, cross-year ranges, ongoing cycles).
 
-### Story 9.1: ImportedCycle Data Model & PDF Text Extraction
+### Story 18.1: ImportedCycle Data Model & PDF Text Extraction
 
 As a user,
 I want to upload an Apple Health cycle PDF and have its text extracted,
@@ -143,7 +143,7 @@ So that the parser has raw text to work with and a well-defined output type.
 **And** `periodEnd` is a derived getter (`cycleStart + periodLength - 1`), not a stored field
 **And** the PDF file is never persisted to storage or transmitted over the network
 
-### Story 9.2: State Machine Parser with Edge Case Handling
+### Story 18.2: State Machine Parser with Edge Case Handling
 
 As a user,
 I want my Apple Health cycle data parsed correctly regardless of date format quirks,
@@ -162,11 +162,11 @@ So that the review table shows accurate data I can trust.
 **And** unit tests verify all edge cases against the real PDF structure (12 cycles including 1 ongoing)
 **And** 100% of rows from the sample PDF are parsed correctly
 
-## Epic 10: Import Review Table & Editing
+## Epic 19: Import Review Table & Editing
 
 User can review, edit, and clean up parsed cycle data in a fully interactive table before committing anything to the app.
 
-### Story 10.1: Review Table Display with Status Indicators
+### Story 19.1: Review Table Display with Status Indicators
 
 As a user,
 I want to see all parsed cycles in a clear table with status badges,
@@ -183,7 +183,7 @@ So that I can quickly assess my imported data before making changes.
 **And** the table is usable on a 375px viewport with no horizontal scroll for core fields
 **And** touch targets meet minimum 44px
 
-### Story 10.2: Inline Editing with Live Recalculation
+### Story 19.2: Inline Editing with Live Recalculation
 
 As a user,
 I want to edit period length and cycle end in the review table and see values update instantly,
@@ -205,7 +205,7 @@ So that I can fix inaccurate data before importing.
 **Then** it is grayed out and not editable
 **And** the user can still edit the period length for the ongoing cycle
 
-### Story 10.3: Row Deletion
+### Story 19.3: Row Deletion
 
 As a user,
 I want to delete rows I don't trust from the review table,
@@ -220,11 +220,11 @@ So that only data I'm confident in gets imported.
 **And** the user can delete multiple rows before confirming import
 **And** if all rows are deleted, the confirm button is disabled
 
-## Epic 11: Import Merge & Conflict Resolution
+## Epic 20: Import Merge & Conflict Resolution
 
 User can confirm the reviewed import, resolve conflicts one at a time, and see the app update immediately with no manual refresh.
 
-### Story 11.1: Compute Period Days & Write to Storage
+### Story 20.1: Compute Period Days & Write to Storage
 
 As a user,
 I want to confirm my reviewed import and have period days written to the app,
@@ -241,7 +241,7 @@ So that my cycle history updates with the imported data.
 **And** the cycle timeline and analytics update immediately without manual refresh
 **And** the complete confirm + merge + event dispatch completes in < 500ms for up to 24 cycles
 
-### Story 11.2: Conflict Detection & Per-Conflict Popup Resolution
+### Story 20.2: Conflict Detection & Per-Conflict Popup Resolution
 
 As a user,
 I want to be asked about each conflicting day individually,
@@ -273,11 +273,11 @@ So that I control exactly what gets added without any silent overwrites.
 **Then** no partial writes remain — only days explicitly confirmed via "Add" are written
 **And** the merge uses add-only logic and never removes existing marks
 
-## Epic 12: Storage Cleanup & Data Portability
+## Epic 21: Storage Cleanup & Data Portability
 
 User has a clean single source of truth with no legacy data drift, and can export/import their data for backup or device transfer.
 
-### Story 12.1: Remove whealth-cycle-history & Store Import Metadata
+### Story 21.1: Remove whealth-cycle-history & Store Import Metadata
 
 As a user,
 I want the app to use a single source of truth for my cycle data,
@@ -293,7 +293,7 @@ So that there's no data drift between competing storage keys.
 **And** no cycle data is stored in `whealth-imported`
 **And** after import, `derive-cycles.ts` output is consistent with the imported data (zero drift)
 
-### Story 12.2: Export & Import whealth-marked-days
+### Story 21.2: Export & Import whealth-marked-days
 
 As a user,
 I want to export and import my period data for backup or device transfer,
