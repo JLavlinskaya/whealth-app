@@ -1,8 +1,9 @@
 ---
-stepsCompleted: ['step-01-validate-prerequisites', 'step-02-design-epics', 'step-03-create-stories', 'step-04-final-validation']
+stepsCompleted: ['step-01-validate-prerequisites', 'step-02-design-epics', 'step-03-create-stories', 'step-04-final-validation', 'ux-step-01-validate-prerequisites', 'ux-step-02-design-epics', 'ux-step-03-create-stories']
 inputDocuments:
   - '_bmad-output/planning-artifacts/prd.md'
   - '_bmad-output/planning-artifacts/architecture-whealth-app.md'
+  - '_bmad-output/planning-artifacts/ux-design-specification.md'
 ---
 
 # whealth-app - Epic Breakdown
@@ -311,3 +312,227 @@ So that I don't lose my cycle history.
 **Then** the system writes the data to `whealth-marked-days`
 **And** dispatches `MARKED_DAYS_CHANGED_EVENT` to refresh the UI
 **And** all imported data remains in client-side localStorage only
+
+---
+
+## UX Design Requirements (from ux-design-specification.md)
+
+### New Functional Requirements
+
+- UX-FR1: System defines a `PHASE_COLORS` constant as single source of truth for all phase colors, consumed by `PhaseWheel`, `ActionCard`, `PhaseContextRow`, and `CycleTimeline`
+- UX-FR2: Each phase entry in `PHASE_COLORS` provides a desaturated fill color (-20% saturation), a paired dark text color, and a Tailwind token reference
+- UX-FR3: `PhaseWheel` accepts a `size` prop (default `150`) allowing compact rendering at `52px`
+- UX-FR4: `PhaseWheel` accepts a `showNumber` prop (default `true`) — when `false`, center day number is hidden
+- UX-FR5: `PhaseWheel` accepts a `desaturated` prop (default `false`) — when `true`, applies desaturated fills with inactive segments at 0.55 opacity
+- UX-FR6: Dashboard displays a `PhaseContextRow`: 52px desaturated `PhaseWheel` (no center number) + phase name + day count + `?` button
+- UX-FR7: Tapping `?` in `PhaseContextRow` shows a plain-language phase descriptor in a popover; tapping outside dismisses it
+- UX-FR8: Dashboard displays an `ActionCard` with background color set to the active phase's desaturated fill from `PHASE_COLORS`
+- UX-FR9: `ActionCard` displays a "This week" label and one-sentence weekly recommendation in `text-gray-800`
+- UX-FR10: `ActionCard` background shifts to the correct phase fill color whenever the active phase changes
+- UX-FR11: Dashboard displays a `PeriodCTAButton` showing "Start period" or "End period" based on active period state
+- UX-FR12: Tapping `PeriodCTAButton` marks today as period start or end without navigating away from the dashboard
+- UX-FR13: After period is marked, `PhaseContextRow` and `ActionCard` update immediately to reflect the new phase
+- UX-FR14: `PhaseContextRow` and `ActionCard` are visible above the fold on 375px viewport without scrolling
+- UX-FR15: `CycleTimeline` phase chips are removed from the dashboard (retained on cycle-tracking page only)
+- UX-FR16: All dashboard text uses `text-gray-800` — no `neutral-900` or saturated black
+
+### New Non-Functional Requirements
+
+- UX-NFR1: Phase identity always uses both color and text label — color is never the sole differentiator
+- UX-NFR2: `ActionCard` has `aria-live="polite"` for screen reader phase-change announcements
+- UX-NFR3: `PhaseContextRow` has `aria-label="Current phase: [name], day [N]"`
+- UX-NFR4: `PeriodCTAButton` has `aria-label="Start period today"` or `"End period today"` based on state
+- UX-NFR5: `ImportReviewEdit` — all inputs and delete buttons meet 44px minimum touch target on 375px (audit + fix)
+- UX-NFR6: `PhaseWheel` continues to respect `prefers-reduced-motion` in all new size/desaturated variants
+
+### UX FR Coverage Map
+
+| FR | Epic | Description |
+|---|---|---|
+| UX-FR1 | Epic 22 | PHASE_COLORS constant |
+| UX-FR2 | Epic 22 | Phase color token shape |
+| UX-FR3 | Epic 22 | PhaseWheel size prop |
+| UX-FR4 | Epic 22 | PhaseWheel showNumber prop |
+| UX-FR5 | Epic 22 | PhaseWheel desaturated prop |
+| UX-FR6 | Epic 23 | PhaseContextRow component |
+| UX-FR7 | Epic 24 | ? popover phase descriptor |
+| UX-FR8 | Epic 23 | ActionCard phase-colored bg |
+| UX-FR9 | Epic 23 | ActionCard content |
+| UX-FR10 | Epic 23 | ActionCard phase reactivity |
+| UX-FR11 | Epic 23 | PeriodCTAButton component |
+| UX-FR12 | Epic 23 | PeriodCTAButton period marking |
+| UX-FR13 | Epic 23 | Immediate UI refresh after marking |
+| UX-FR14 | Epic 23 | Above-fold layout on 375px |
+| UX-FR15 | Epic 23 | Remove chips from dashboard |
+| UX-FR16 | Epic 23 | Gray-800 text throughout dashboard |
+| UX-NFR5 | Epic 24 | ImportReviewEdit 44px touch targets |
+
+### New Epic List (UX)
+
+#### Epic 22: Design Token Foundation
+Establish `PHASE_COLORS` constant and extend `PhaseWheel` with new props, so all phase-aware components share a single color source of truth.
+**UX-FRs covered:** UX-FR1, UX-FR2, UX-FR3, UX-FR4, UX-FR5
+
+#### Epic 23: Dashboard Direction D Redesign
+Replace the existing dashboard layout with Direction D: `PhaseContextRow` + `ActionCard` as the hero above the fold, `PeriodCTAButton` below, `CycleTimeline` chips removed.
+**UX-FRs covered:** UX-FR6, UX-FR8, UX-FR9, UX-FR10, UX-FR11, UX-FR12, UX-FR13, UX-FR14, UX-FR15, UX-FR16
+
+#### Epic 24: UX Polish — Phase Education & Touch Targets
+Add the `?` popover with plain-language phase descriptors to `PhaseContextRow`, and audit + fix `ImportReviewEdit` for 44px minimum touch targets on 375px.
+**UX-FRs covered:** UX-FR7, UX-NFR5
+
+---
+
+## Epic 22: Design Token Foundation
+
+Establish `PHASE_COLORS` as the single source of truth for phase colors, and extend `PhaseWheel` with `size`, `showNumber`, and `desaturated` props — so all phase-aware components share consistent, desaturated colors without duplication.
+
+### Story 22.1: PHASE_COLORS Constant
+
+As a developer,
+I want a single `PHASE_COLORS` constant that defines all phase color tokens,
+So that every phase-aware component uses the same colors without duplication.
+
+**Acceptance Criteria:**
+
+**Given** the codebase has no shared phase color definition
+**When** Story 22.1 is implemented
+**Then** a `PHASE_COLORS` constant is created at `src/lib/cycle/phase-colors.ts`
+**And** it exports an object with entries for `menstrual`, `follicular`, `ovulatory`, and `luteal`
+**And** each entry has: `fill` (desaturated hex: `#f2b3bc` / `#88d5ad` / `#f0ce6a` / `#b5a4ef`), `text` (paired dark hex), and `token` (Tailwind string reference)
+**And** the constant is typed with `as const` for full type inference
+**And** no existing component styles are changed in this story
+
+### Story 22.2: PhaseWheel — size, showNumber, desaturated Props
+
+As a developer,
+I want `PhaseWheel` to support compact rendering with desaturated colors and no center number,
+So that `PhaseContextRow` can use a 52px version without duplicating the wheel implementation.
+
+**Acceptance Criteria:**
+
+**Given** the existing `PhaseWheel` component renders at 150px with a center day number and default colors
+**When** Story 22.2 is implemented
+**Then** `PhaseWheel` accepts a `size` prop (number, default `150`) and renders the SVG at the specified dimensions
+**And** `PhaseWheel` accepts a `showNumber` prop (boolean, default `true`) — when `false`, the center day number element is not rendered
+**And** `PhaseWheel` accepts a `desaturated` prop (boolean, default `false`) — when `true`, segment fills use `PHASE_COLORS[phase].fill` for the active segment and inactive segments render at 0.55 opacity
+**And** when `desaturated` is `false`, existing color behavior is unchanged (backwards compatible)
+**And** `prefers-reduced-motion` behavior is preserved for all prop combinations
+**And** existing usages of `PhaseWheel` with no new props render identically to before
+
+---
+
+## Epic 23: Dashboard Direction D Redesign
+
+Replace the existing dashboard layout with Direction D — `PhaseContextRow` + `ActionCard` visible above the fold, `PeriodCTAButton` below, phase chips removed. Every session: open → see phase → see action in under 10 seconds.
+
+### Story 23.1: PhaseContextRow Component
+
+As a user,
+I want to see my current phase and day at a glance when I open the app,
+So that I immediately know where I am in my cycle without any interaction.
+
+**Acceptance Criteria:**
+
+**Given** the user is authenticated with cycle data
+**When** the dashboard loads
+**Then** `PhaseContextRow` renders a 52px `PhaseWheel` with `desaturated`, `showNumber={false}`, and the current phase as active segment
+**And** the phase name (e.g. "Luteal") is displayed in `text-base font-semibold text-gray-800` beside the wheel
+**And** the current day number (e.g. "Day 18") is displayed in `text-xs text-neutral-400` below the phase name
+**And** a `?` button renders to the right of the phase name — wired up but popover content deferred to Epic 24
+**And** `PhaseContextRow` has `aria-label="Current phase: [name], day [N]"`
+**And** the component is placed at the top of the dashboard page below the app header
+
+### Story 23.2: ActionCard Component
+
+As a user,
+I want to see a clear weekly recommendation immediately below my phase indicator,
+So that I know what to do this week without scrolling or tapping.
+
+**Acceptance Criteria:**
+
+**Given** the current phase is known
+**When** `ActionCard` renders
+**Then** the card background is set to `PHASE_COLORS[currentPhase].fill` (e.g. `#b5a4ef` for Luteal)
+**And** a label "This week" renders in `text-xs font-medium uppercase tracking-wide` using the phase's paired dark text color from `PHASE_COLORS`
+**And** the weekly recommendation renders in `text-lg text-gray-800 leading-relaxed` — one sentence, never truncated
+**And** the card uses `rounded-2xl p-5` styling
+**And** `ActionCard` has `role="region"` and `aria-label="Weekly recommendation"`
+**And** `ActionCard` has `aria-live="polite"` so screen readers announce changes when the phase updates
+
+### Story 23.3: PeriodCTAButton Component
+
+As a user,
+I want to mark my period start or end directly from the dashboard,
+So that I can update my cycle data without navigating to the cycle-tracking page.
+
+**Acceptance Criteria:**
+
+**Given** the user is on the dashboard
+**When** no period is currently active
+**Then** `PeriodCTAButton` displays "Start period" with `aria-label="Start period today"`
+**And** tapping it marks today as a period day in `whealth-marked-days` and dispatches `MARKED_DAYS_CHANGED_EVENT`
+**And** after the mark, `PhaseContextRow` and `ActionCard` update to reflect the Menstrual phase
+
+**Given** a period is currently active
+**When** `PeriodCTAButton` renders
+**Then** it displays "End period" with `aria-label="End period today"`
+**And** tapping it marks today as the period end and dispatches `MARKED_DAYS_CHANGED_EVENT`
+**And** no confirmation modal is shown — the UI update is the feedback
+**And** the button uses ghost/CTA styling: `bg-neutral-50 border border-neutral-200 rounded-xl py-3 min-h-[44px] text-sm text-neutral-600 w-full`
+
+### Story 23.4: Dashboard Direction D Layout
+
+As a user,
+I want the dashboard to show my phase and action above the fold with no scrolling needed,
+So that every session delivers value in under 10 seconds.
+
+**Acceptance Criteria:**
+
+**Given** the user opens the dashboard on a 375px viewport
+**When** the page renders
+**Then** `PhaseContextRow` and `ActionCard` are both visible above the fold without scrolling
+**And** `PeriodCTAButton` appears below `ActionCard`
+**And** `CycleTimeline` phase chips are removed from the dashboard entirely
+**And** all text on the dashboard uses `text-gray-800` — no `text-neutral-900` or `#1a1a1a`
+**And** the existing cycle insights section (avg cycle, next period) remains below `PeriodCTAButton`
+**And** the layout is single-column on mobile with `px-5` horizontal padding
+
+---
+
+## Epic 24: UX Polish — Phase Education & Touch Targets
+
+Add plain-language phase context via the `?` popover in `PhaseContextRow`, and ensure `ImportReviewEdit` is fully touch-friendly at 375px.
+
+### Story 24.1: Phase Descriptor Popover
+
+As a user,
+I want to tap `?` next to my phase name and read a plain-language explanation of what it means,
+So that I understand why I'm getting this week's recommendation without leaving the dashboard.
+
+**Acceptance Criteria:**
+
+**Given** `PhaseContextRow` is rendered with a `?` button
+**When** the user taps `?`
+**Then** a small popover appears anchored to the `?` button showing a plain-language descriptor for the current phase (e.g. for Luteal: "The second half of your cycle after ovulation. Progesterone rises, energy may dip.")
+**And** tapping anywhere outside the popover dismisses it
+**And** the popover is not a modal — it does not lock body scroll or trap focus
+**And** descriptors exist for all four phases: Menstrual, Follicular, Ovulatory, Luteal
+**And** the `?` button has `aria-label="What is [phase name] phase?"` and `aria-expanded` toggled on open/close
+
+### Story 24.2: ImportReviewEdit Touch Target Audit & Fix
+
+As a user importing on iPhone,
+I want all edit inputs and delete buttons in the review table to be easy to tap,
+So that I can confidently edit and delete rows without mis-tapping.
+
+**Acceptance Criteria:**
+
+**Given** the `ImportReviewEdit` review table renders on a 375px viewport
+**When** the audit is performed
+**Then** all number inputs (period length) have a minimum touch target of 44px height (`min-h-[44px]`)
+**And** all delete buttons have a minimum touch target of 44px × 44px (using padding if needed)
+**And** no column requires horizontal scrolling to reach on a 375px viewport
+**And** the "Ongoing" status badge is clearly readable at `text-xs` on mobile
+**And** the "Confirm import" button remains full-width and `min-h-[44px]`
+**And** existing functionality (inline editing, live recalc, row deletion, conflict states) is unchanged

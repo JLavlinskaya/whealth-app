@@ -26,6 +26,12 @@ yarn-error.log*
 # IDE / OS
 .DS_Store
 *.pem
+.cursor/
+.agents/
+.claude/
+
+# TypeScript build info
+*.tsbuildinfo
 
 # TypeScript
 next-env.d.ts

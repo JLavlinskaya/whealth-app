@@ -1,0 +1,188 @@
+# generated: 2026-02-12
+# project: whealth-app
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#   - cancelled: Story removed by product decision (deprecated)
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: "2026-02-12"
+project: whealth-app
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  epic-1: done
+  1-1-set-up-next-js-project-from-starter-template: done
+  1-2-add-authentication-sign-up-and-sign-in: done
+  1-3-protect-app-routes-for-signed-in-users-only: done
+  1-4-basic-app-layout-and-navigation: done
+  epic-1-retrospective: done
+
+  epic-2: done
+  2-1-api-and-database-for-cycle-parameters: done
+  2-2-onboarding-collect-last-period-and-cycle-length: done
+  2-3-load-cycle-params-on-app-load-and-after-login-cross-device: done
+  epic-2-retrospective: done
+
+  epic-3: done
+  3-1-client-side-cycle-logic-cycle-day-and-phase: done
+  3-2-phase-based-weekly-action-diet-exercise-in-one-line: done
+  3-3-dashboard-cycle-view-and-one-action-display: done
+  3-4-simple-cycle-analytics-from-current-cycle-data: done
+  epic-3-retrospective: done
+
+  epic-4: done
+  4-1-upload-apple-health-export-client-side: done
+  4-2-parse-cycle-data-from-apple-health-export-client-side: done
+  4-3-use-imported-data-in-cycle-analytics-and-phase-logic: done
+  epic-4-retrospective: done
+
+  # New epics per architecture 2026-02-11 (period length, Set your cycle, timeline, PDF fix + review-and-edit, client-only history)
+  epic-5: done
+  5-1-api-and-db-add-period-length-and-onboarding-completed-at: done
+  5-2-onboarding-collect-period-length-and-set-onboarding-completed-at: done
+  5-3-load-period-length-and-onboarding-completed-at-on-app-load: done
+  5-4-set-your-cycle-start-period-end-period-returning-users: done
+  epic-5-retrospective: done
+
+  epic-6: done
+  6-1-phase-logic-use-period-length-menstrual-1-period-length: done
+  6-2-cycle-timeline-component-phases-with-current-highlighted: done
+  6-3-dashboard-show-cycle-timeline: done
+  epic-6-retrospective: done
+
+  epic-7: done
+  7-1-fix-pdf-parsing-apple-health-export: done
+  7-2-review-and-edit-parsed-data-before-adding-to-history: done
+  epic-7-retrospective: done
+
+  epic-8: done
+  8-1-client-only-cycle-history-store: done
+  8-2-export-cycle-history-backup-new-device: done
+  8-3-import-cycle-history-restore-new-device: done
+  epic-8-retrospective: done
+
+  epic-9: done
+  9-1-custom-avatar-and-account-drawer-shell: done
+  9-2-move-backup-and-restore-into-account-drawer: done
+  9-3-move-import-from-apple-health-into-account-drawer: done
+  9-4-history-in-drawer-opens-cycle-history-in-pop-up: done
+  9-5-delete-all-data-in-drawer-client-side-history-only: done
+  9-6-sign-out-in-account-drawer: done
+  9-7-delete-account-in-drawer-confirmation-stub-until-backend: done
+
+  epic-10: in-progress
+  10-1-route-and-nav-onboarding-to-cycle-tracking: done
+
+  epic-11: done
+  11-1-persist-marked-days-device-only: done
+  11-2-derive-cycles-from-marked-days: done
+  11-3-recalc-affected-and-neighboring-cycles: done
+  11-4-gap-rules-mark-auto-fill-unmark-one-period-with-gap: done
+  11-5-calendar-bounds-and-first-mark-logic: done
+
+  epic-12: done
+  12-1-calendar-grid-month-view-monday-ddmmyy: done
+  12-2-infinite-scroll-and-today-button: done
+  12-3-day-cells-mark-unmark-today-ring-menstrual-filled: done
+  12-4-month-in-view-indicator-optional: done
+
+  epic-13: in-progress
+  13-1-history-list-one-row-per-cycle: done
+  13-2-history-refreshes-on-calendar-or-modal-update: done
+  13-3-history-depth-user-setting: done
+
+  epic-14: in-progress
+  14-1-sign-up-calendar-picker-first-period: done
+  14-2-after-sign-up-calendar-and-history-reflect-onboarding: done
+
+  # Epic 15 (period-ended modal) was removed by product decision on 2026-02-17.
+  # Do not reintroduce any automatic "Has your period ended?" prompts.
+  epic-15: cancelled
+  15-1-trigger-logic-period-ended-modal: cancelled
+  15-2-modal-ui-has-your-period-ended: cancelled
+  15-3-validation-end-date-before-last-marked-day: cancelled
+
+  epic-16: in-progress
+  16-1-single-day-period-no-prompt-persist-one-marked-day: review
+  16-2-unmark-edges-last-day-and-only-marked-days: review
+  16-3-first-mark-extend-calendar-past: backlog
+  16-4-integration-tests-mark-unmark-history: backlog
+
+  # Epic 17: Dashboard & navigation UI polish (brainstorming 2026-02-17)
+  epic-17: in-progress
+  17-1-remove-redundant-dashboard-nav-link: done
+  17-2-remove-your-cycle-heading-show-day-phase-only: done
+  17-3-phase-wheel-component-animated-donut: done
+  17-4-remove-from-your-import-analytics-line: done
+  17-5-history-displays-most-recent-period-first: done
+  17-6-history-first-item-in-account-drawer: done
+  17-7-calendar-marked-days-white-bold-text: done
+
+  # Epic 18: Apple Health PDF Parsing Rewrite (PRD 2026-03-26)
+  epic-18: done
+  18-1-importedcycle-data-model-pdf-text-extraction: done
+  18-2-state-machine-parser-with-edge-case-handling: done
+
+  # Epic 19: Import Review Table & Editing (PRD 2026-03-26)
+  epic-19: done
+  19-1-review-table-display-with-status-indicators: done
+  19-2-inline-editing-with-live-recalculation: done
+  19-3-row-deletion: done
+
+  # Epic 20: Import Merge & Conflict Resolution (PRD 2026-03-26)
+  epic-20: done
+  20-1-compute-period-days-write-to-storage: done
+  20-2-conflict-detection-per-conflict-popup-resolution: done
+
+  # Epic 21: Storage Cleanup & Data Portability (PRD 2026-03-26)
+  epic-21: done
+  21-1-remove-whealth-cycle-history-store-import-metadata: done
+  21-2-export-import-whealth-marked-days: done
+
+  # Epic 22: Design Token Foundation (UX spec 2026-03-31)
+  epic-22: done
+  22-1-phase-colors-constant: done
+  22-2-phasewheel-size-shownumber-desaturated-props: done
+
+  # Epic 23: Dashboard Direction D Redesign (UX spec 2026-03-31)
+  epic-23: done
+  23-1-phase-context-row-component: done
+  23-2-action-card-component: done
+  23-3-period-cta-button-component: done
+  23-4-dashboard-direction-d-layout: done
+
+  # Epic 24: UX Polish — Phase Education & Touch Targets
+  epic-24: in-progress
+  24-1-phase-descriptor-popover: done
+  24-2-import-review-edit-touch-target-audit: review

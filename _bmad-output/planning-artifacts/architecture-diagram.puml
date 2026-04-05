@@ -1,0 +1,246 @@
+@startuml whealth-app-architecture
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam componentStyle rectangle
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 11
+skinparam arrowColor #555555
+skinparam componentBorderColor #888888
+skinparam packageBorderColor #AAAAAA
+skinparam noteBorderColor #CCCCCC
+skinparam shadowing false
+
+title **whealth-app — Блок-схема компонентов и потоков данных**
+
+' ============================================================
+'  КЛИЕНТ (Браузер)
+' ============================================================
+package "Браузер (Клиент)" as browser #F5F5F5 {
+
+  ' --- Root Layout ---
+  package "Root Layout" as rootLayout #FFFFFF {
+    component "ClerkProvider" as clerkProvider #E8F0FE
+    note right of clerkProvider : Аутентификация\n(JWT cookies)
+  }
+
+  ' --- Auth Pages ---
+  package "Auth Pages" as authPages #FFF8E1 {
+    component "/sign-in" as signIn #FFF3C4
+    component "/sign-up" as signUp #FFF3C4
+  }
+
+  ' --- Landing ---
+  component "/ (Landing Page)" as landing #FFFFFF
+
+  ' --- App Layout ---
+  package "App Layout  ((app)/layout.tsx)" as appLayout #F0F4FF {
+
+    component "Header Nav" as headerNav #FFFFFF {
+      component "Link: /cycle-tracking" as linkCT #E3E8F0
+      component "Link: /dashboard" as linkDash #E3E8F0
+      component "**HeaderAccount**\n(аватар)" as headerAccount #DBEAFE
+    }
+
+    ' --- CycleParamsProvider ---
+    package "**CycleParamsProvider**\n(React Context)" as ctxProvider #E8F5E9 {
+      component "useCycleParams()" as useCycleParams #C8E6C9
+      note bottom of useCycleParams
+        Предоставляет:
+        • params: CycleParams | null
+        • loading: boolean
+        • error: string | null
+        • refetch()
+      end note
+    }
+
+    ' --- Cycle Tracking Page ---
+    package "/cycle-tracking" as cycleTrackingPage #FFF8E1 {
+      component "**CycleTrackingPage**" as ctPage #FFF3C4
+      component "MonthGrid" as monthGrid #FFE0B2
+      component "Onboarding Form\n(новый пользователь)" as onboardingForm #FFCC80
+      component "Mark/Unmark Handler\n(возвращающийся)" as markHandler #FFCC80
+    }
+
+    ' --- Dashboard Page ---
+    package "/dashboard" as dashboardPage #F3E5F5 {
+      component "**DashboardPage**" as dashPage #E1BEE7
+      component "CycleTimeline" as cycleTimeline #CE93D8
+      component "Weekly Action" as weeklyAction #CE93D8
+      component "Cycle Insights" as cycleInsights #CE93D8
+    }
+  }
+
+  ' --- Account Drawer ---
+  package "Account Drawer" as accountDrawer #E3F2FD {
+    component "AccountDrawer (shell)" as drawerShell #BBDEFB
+    component "DrawerBackupRestore" as drawerBackup #90CAF9
+    component "DrawerAppleHealthImport" as drawerAH #90CAF9
+    component "ImportReviewEdit" as importReview #64B5F6
+    component "CycleHistoryModal" as historyModal #90CAF9
+    component "DrawerDeleteAllData" as drawerDeleteData #90CAF9
+    component "DrawerDeleteAccount" as drawerDeleteAcct #90CAF9
+    component "Sign Out" as signOutBtn #90CAF9
+  }
+
+  ' --- Cycle Logic Library ---
+  package "lib/cycle/ (Клиентский движок)" as cycleLib #FBE9E7 {
+    component "**recalc.ts**\nОркестратор\nmark/unmark" as recalc #FFCCBC
+    component "**derive-cycles.ts**\nStreaks → DerivedCycle[]" as deriveCycles #FFCCBC
+    component "**gap-rules.ts**\nАвтозаполнение\nпропусков < 7 дн" as gapRules #FFCCBC
+    component "**phase.ts**\ngetCycleState()\ncycleDay + фаза" as phase #FFCCBC
+    component "**actions.ts**\ngetWeeklyAction()" as actions #FFCCBC
+    component "**analytics.ts**\ngetSimpleAnalytics()" as analytics #FFCCBC
+    component "**params-from-history.ts**\nbuildParamsFromHistory()" as paramsFromHist #FFCCBC
+    component "**calendar-bounds.ts**\nГраницы навигации" as calBounds #FFCCBC
+    component "**calendar-month.ts**\nСетка месяца" as calMonth #FFCCBC
+    component "**first-period-submit.ts**\nОнбординг сабмит" as firstPeriod #FFCCBC
+    component "**apple-health.ts**\nPDF/XML парсер" as appleHealth #FFCCBC
+    component "**history.ts / history-store.ts**\nЭкспорт/Импорт" as historyLib #FFCCBC
+  }
+
+  ' --- localStorage ---
+  database "**localStorage**" as localStorage #ECEFF1 {
+    storage "whealth-marked-days\n[\"2026-01-15\", ...]" as lsMarked #CFD8DC
+    storage "whealth-marked-days-\nhistory-depth" as lsDepth #CFD8DC
+    storage "whealth-imported\n{periodStartDates: [...]}" as lsImported #CFD8DC
+    storage "whealth-cycle-history\n[{start, end}, ...]" as lsHistory #CFD8DC
+  }
+
+  ' --- Validation ---
+  component "lib/validation/cycle.ts\nZod-схемы" as zodValidation #E0E0E0
+}
+
+' ============================================================
+'  СЕРВЕР
+' ============================================================
+package "Сервер (Next.js API)" as server #E8EAF6 {
+  component "**Middleware**\n(Clerk auth)\nЗащита роутов" as middleware #C5CAE9
+
+  package "/api/me/cycle  (route.ts)" as apiRoute #D1C4E9 {
+    component "**GET**\nauth() → SELECT" as apiGet #B39DDB
+    component "**PUT**\nauth() → Zod validate\n→ UPSERT" as apiPut #B39DDB
+  }
+
+  component "lib/supabase/server.ts\nSupabase client" as supabaseClient #B0BEC5
+}
+
+' ============================================================
+'  БАЗА ДАННЫХ
+' ============================================================
+database "**Supabase (PostgreSQL)**" as supabase #E3F2FD {
+  storage "user_cycle_settings\n─────────────────\nuser_id (PK)\nlast_period_start\ncycle_length\nperiod_length\nluteal_length\nonboarding_completed_at\nupdated_at" as dbTable #BBDEFB
+}
+
+' ============================================================
+'  СВЯЗИ — Навигация
+' ============================================================
+landing -[#2196F3]-> signIn : "Не авторизован"
+landing -[#2196F3]-> signUp
+landing -[#4CAF50]-> dashboardPage : "Авторизован\n(redirect)"
+signUp -[#4CAF50]-> cycleTrackingPage : "После регистрации"
+
+' ============================================================
+'  СВЯЗИ — Auth
+' ============================================================
+clerkProvider -[#7B1FA2,dashed]-> middleware : "JWT cookie"
+middleware -[#7B1FA2]-> apiRoute : "userId"
+
+' ============================================================
+'  СВЯЗИ — HeaderAccount → Drawer
+' ============================================================
+headerAccount -[#1565C0]-> drawerShell : "открывает"
+drawerShell --> drawerBackup
+drawerShell --> drawerAH
+drawerAH --> importReview : "показывает\nпосле парсинга"
+drawerShell --> historyModal : "History"
+drawerShell --> drawerDeleteData
+drawerShell --> drawerDeleteAcct
+drawerShell --> signOutBtn
+
+' ============================================================
+'  СВЯЗИ — CycleParamsProvider ↔ API
+' ============================================================
+ctxProvider -[#388E3C,bold]-> apiRoute : "**fetch GET**\n/api/me/cycle"
+apiRoute -[#388E3C,bold]-> ctxProvider : "**{ params }**"
+ctxProvider -[#E65100,dashed]-> cycleTrackingPage : "redirect если\nparams = null"
+
+' ============================================================
+'  СВЯЗИ — Context → Страницы
+' ============================================================
+useCycleParams -[#2E7D32]-> ctPage : "params, refetch"
+useCycleParams -[#2E7D32]-> dashPage : "params"
+
+' ============================================================
+'  СВЯЗИ — Cycle Tracking Page
+' ============================================================
+ctPage --> monthGrid : "year, month,\nmarkedDays,\nonDayClick"
+ctPage --> onboardingForm : "новый\nпользователь"
+ctPage --> markHandler : "возвращающийся\nпользователь"
+
+onboardingForm -[#E65100]-> firstPeriod : "submitFirstPeriodOnboarding()"
+firstPeriod -[#E65100]-> lsMarked : "setMarkedDays()"
+firstPeriod -[#E65100]-> apiPut : "PUT /api/me/cycle"
+apiPut -[#7B1FA2]-> supabaseClient
+supabaseClient -[#7B1FA2]-> dbTable : "UPSERT"
+
+markHandler -[#D84315]-> recalc : "recalcOnMarkUnmark\nWithStore()"
+recalc --> gapRules : "applyGapAutoFill\nOnMark()"
+recalc --> deriveCycles : "deriveCyclesFrom\nMarkedDays()"
+recalc -[#D84315]-> lsMarked : "setMarkedDays()\n+ dispatch event"
+lsMarked -[#D84315,dashed]-> ctPage : "MARKED_DAYS_\nCHANGED_EVENT"
+
+ctPage --> calBounds : "getCalendarBounds()"
+ctPage --> calMonth : "генерация\nсетки"
+
+' ============================================================
+'  СВЯЗИ — Dashboard Page
+' ============================================================
+dashPage -[#6A1B9A]-> lsMarked : "getMarkedDays()"
+dashPage -[#6A1B9A]-> deriveCycles : "deriveCyclesFrom\nMarkedDays()"
+dashPage -[#6A1B9A]-> paramsFromHist : "buildParamsFrom\nHistory()"
+dashPage -[#6A1B9A]-> phase : "getCycleState()"
+dashPage -[#6A1B9A]-> actions : "getWeeklyAction()"
+dashPage -[#6A1B9A]-> analytics : "getSimpleAnalytics()"
+dashPage --> cycleTimeline : "phase, cycleDay"
+dashPage --> weeklyAction : "action text"
+dashPage --> cycleInsights : "analytics data"
+dashPage -[#6A1B9A]-> lsImported : "loadImported\nFromStorage()"
+lsMarked -[#6A1B9A,dashed]-> dashPage : "MARKED_DAYS_\nCHANGED_EVENT"
+
+' ============================================================
+'  СВЯЗИ — API ↔ DB
+' ============================================================
+apiGet -[#7B1FA2]-> supabaseClient : "SELECT"
+supabaseClient -[#7B1FA2]-> dbTable
+apiGet --> zodValidation : "response\nvalidation"
+apiPut --> zodValidation : "request\nvalidation"
+
+' ============================================================
+'  СВЯЗИ — Drawer компоненты ↔ Storage
+' ============================================================
+drawerBackup -[#546E7A]-> lsHistory : "export/import\nJSON"
+drawerBackup -[#546E7A]-> lsMarked : "restore\nmarked days"
+drawerAH -[#546E7A]-> appleHealth : "parsePDF()"
+importReview -[#546E7A]-> lsImported : "save imported"
+importReview -[#546E7A]-> lsMarked : "merge to\nmarked days"
+historyModal -[#546E7A]-> lsMarked : "read marked\ndays"
+historyModal -[#546E7A]-> lsDepth : "get/set\nhistory depth"
+historyModal -[#546E7A]-> deriveCycles
+drawerDeleteData -[#F44336]-> localStorage : "clear all"
+
+' ============================================================
+'  ЛЕГЕНДА
+' ============================================================
+legend bottom left
+  |= Цвет |= Значение |
+  |<#E8F5E9> | Context Provider (серверные данные) |
+  |<#FFF8E1> | Cycle Tracking (календарь + онбординг) |
+  |<#F3E5F5> | Dashboard (отображение фаз) |
+  |<#E3F2FD> | Account Drawer (управление данными) |
+  |<#FBE9E7> | lib/cycle/ (клиентский движок расчётов) |
+  |<#ECEFF1> | localStorage (приватное хранилище) |
+  |<#E8EAF6> | Сервер (API + Middleware) |
+  |<#E3F2FD> | Supabase (БД — минимальная схема) |
+endlegend
+
+@enduml

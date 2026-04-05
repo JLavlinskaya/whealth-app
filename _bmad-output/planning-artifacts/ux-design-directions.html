@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>whealth-app — UX Design Directions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Phase colors */
+    .phase-menstrual   { color: #fb7185; }
+    .phase-follicular  { color: #34d399; }
+    .phase-ovulatory   { color: #fbbf24; }
+    .phase-luteal      { color: #a78bfa; }
+
+    .bg-phase-menstrual   { background-color: #fda4af; }
+    .bg-phase-follicular  { background-color: #6ee7b7; }
+    .bg-phase-ovulatory   { background-color: #fcd34d; }
+    .bg-phase-luteal      { background-color: #c4b5fd; }
+
+    .border-phase-menstrual   { border-color: #fb7185; }
+    .border-phase-follicular  { border-color: #34d399; }
+    .border-phase-ovulatory   { border-color: #fbbf24; }
+    .border-phase-luteal      { border-color: #a78bfa; }
+
+    /* Phone shell */
+    .phone { width: 375px; min-height: 700px; background: white; border-radius: 40px; box-shadow: 0 25px 60px rgba(0,0,0,0.18); overflow: hidden; flex-shrink: 0; }
+    .phone-inner { height: 100%; overflow-y: auto; }
+
+    /* SVG wheel helpers */
+    .wheel-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+
+    /* Tab active */
+    .dir-tab.active { background: #1a1a1a; color: white; }
+    .dir-tab { cursor: pointer; transition: all 0.2s; }
+
+    /* Direction panels */
+    .dir-panel { display: none; }
+    .dir-panel.active { display: flex; }
+
+    body { background: #f5f5f5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen p-6">
+
+  <!-- Header -->
+  <div class="max-w-7xl mx-auto mb-8">
+    <h1 class="text-2xl font-semibold text-neutral-900 mb-1">whealth-app — Design Directions</h1>
+    <p class="text-sm text-neutral-500">6 dashboard variations. Click a direction to explore. Each shows the defining experience: phase + weekly action.</p>
+  </div>
+
+  <!-- Direction Tabs -->
+  <div class="max-w-7xl mx-auto mb-6 flex flex-wrap gap-2">
+    <button class="dir-tab active px-4 py-2 rounded-full text-sm font-medium border border-neutral-300" onclick="showDir('A')">A — Wheel Hero</button>
+    <button class="dir-tab px-4 py-2 rounded-full text-sm font-medium border border-neutral-300 bg-white" onclick="showDir('B')">B — Phase Name Hero</button>
+    <button class="dir-tab px-4 py-2 rounded-full text-sm font-medium border border-neutral-300 bg-white" onclick="showDir('C')">C — Compact Card</button>
+    <button class="dir-tab px-4 py-2 rounded-full text-sm font-medium border border-neutral-300 bg-white" onclick="showDir('D')">D — Action Hero</button>
+    <button class="dir-tab px-4 py-2 rounded-full text-sm font-medium border border-neutral-300 bg-white" onclick="showDir('E')">E — Minimal List</button>
+    <button class="dir-tab px-4 py-2 rounded-full text-sm font-medium border border-neutral-300 bg-white" onclick="showDir('F')">F — Split Panel</button>
+  </div>
+
+  <!-- ===================== DIRECTION A: Wheel Hero ===================== -->
+  <div id="dir-A" class="dir-panel active gap-8 flex-wrap">
+
+    <!-- Phone 1: Dashboard (Luteal phase) -->
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Luteal phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <!-- Header -->
+          <div class="flex items-center justify-between px-5 pt-6 pb-3">
+            <span class="text-lg font-semibold text-neutral-900">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+
+          <!-- Phase wheel centered -->
+          <div class="flex flex-col items-center pt-4 pb-2 px-5">
+            <!-- SVG Wheel -->
+            <div class="wheel-wrap mb-3" style="width:180px;height:180px;">
+              <svg viewBox="0 0 200 200" width="180" height="180">
+                <!-- Menstrual: rose -->
+                <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#fda4af" opacity="0.7"/>
+                <!-- Follicular: emerald -->
+                <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#6ee7b7" opacity="0.7"/>
+                <!-- Ovulatory: amber -->
+                <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#fcd34d" opacity="0.7"/>
+                <!-- Luteal: violet (current — larger, full saturation) -->
+                <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#c4b5fd"/>
+                <!-- Center hole -->
+                <circle cx="100" cy="100" r="50" fill="white"/>
+                <!-- Center text -->
+                <text x="100" y="95" text-anchor="middle" font-size="11" fill="#6b7280" font-family="-apple-system,sans-serif">Day</text>
+                <text x="100" y="115" text-anchor="middle" font-size="26" font-weight="600" fill="#1a1a1a" font-family="-apple-system,sans-serif">18</text>
+              </svg>
+            </div>
+
+            <!-- Phase name + day -->
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xl font-semibold text-neutral-900">Luteal</span>
+              <button class="w-5 h-5 rounded-full border border-neutral-300 text-neutral-400 text-xs flex items-center justify-center">?</button>
+            </div>
+            <p class="text-xs text-neutral-400 mb-5">Day 18 of 28</p>
+
+            <!-- Phase timeline pills -->
+            <div class="flex gap-1.5 w-full mb-6">
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#fda4af;color:#9f1239;">Mens</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#6ee7b7;color:#065f46;">Foll</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#fcd34d;color:#78350f;">Ovul</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs font-semibold border-2" style="background:#c4b5fd;color:#4c1d95;border-color:#a78bfa;">Luteal</div>
+            </div>
+          </div>
+
+          <!-- Action card -->
+          <div class="mx-5 mb-5 p-4 rounded-2xl border border-violet-200 bg-violet-50">
+            <p class="text-xs font-medium text-violet-400 uppercase tracking-wide mb-2">This week</p>
+            <p class="text-base text-neutral-800 leading-relaxed">Cut intense cardio — walk or stretch instead, and add dark chocolate or magnesium-rich foods to ease PMS.</p>
+          </div>
+
+          <!-- Cycle insights -->
+          <div class="mx-5 mb-5 p-4 rounded-2xl border border-neutral-200 bg-neutral-50">
+            <p class="text-xs font-medium text-neutral-500 uppercase tracking-wide mb-3">Cycle insights</p>
+            <div class="flex justify-between">
+              <div>
+                <p class="text-xs text-neutral-400">Avg cycle</p>
+                <p class="text-sm font-semibold text-neutral-800">28 days</p>
+              </div>
+              <div>
+                <p class="text-xs text-neutral-400">Next period</p>
+                <p class="text-sm font-semibold text-neutral-800">10 days</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Period CTA -->
+          <div class="mx-5 mb-8">
+            <button class="w-full py-3 rounded-xl border border-neutral-300 text-sm text-neutral-600 bg-white">Start period</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone 2: Menstrual phase variant -->
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Menstrual phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-6 pb-3">
+            <span class="text-lg font-semibold text-neutral-900">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+          <div class="flex flex-col items-center pt-4 pb-2 px-5">
+            <div class="wheel-wrap mb-3" style="width:180px;height:180px;">
+              <svg viewBox="0 0 200 200" width="180" height="180">
+                <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#fda4af"/>
+                <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#6ee7b7" opacity="0.5"/>
+                <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#fcd34d" opacity="0.5"/>
+                <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#c4b5fd" opacity="0.5"/>
+                <circle cx="100" cy="100" r="50" fill="white"/>
+                <text x="100" y="95" text-anchor="middle" font-size="11" fill="#6b7280" font-family="-apple-system,sans-serif">Day</text>
+                <text x="100" y="115" text-anchor="middle" font-size="26" font-weight="600" fill="#1a1a1a" font-family="-apple-system,sans-serif">2</text>
+              </svg>
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xl font-semibold text-neutral-900">Menstrual</span>
+              <button class="w-5 h-5 rounded-full border border-neutral-300 text-neutral-400 text-xs flex items-center justify-center">?</button>
+            </div>
+            <p class="text-xs text-neutral-400 mb-5">Day 2 of 28</p>
+            <div class="flex gap-1.5 w-full mb-6">
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs font-semibold border-2" style="background:#fda4af;color:#9f1239;border-color:#fb7185;">Mens</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#6ee7b7;color:#065f46;opacity:0.5">Foll</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#fcd34d;color:#78350f;opacity:0.5">Ovul</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#c4b5fd;color:#4c1d95;opacity:0.5">Lut</div>
+            </div>
+          </div>
+          <div class="mx-5 mb-5 p-4 rounded-2xl border border-rose-200 bg-rose-50">
+            <p class="text-xs font-medium text-rose-400 uppercase tracking-wide mb-2">This week</p>
+            <p class="text-base text-neutral-800 leading-relaxed">Rest and eat iron-rich foods like lentils or spinach — light walking is fine, skip HIIT.</p>
+          </div>
+          <div class="mx-5 mb-5 p-4 rounded-2xl border border-neutral-200 bg-neutral-50">
+            <p class="text-xs font-medium text-neutral-500 uppercase tracking-wide mb-3">Cycle insights</p>
+            <div class="flex justify-between">
+              <div><p class="text-xs text-neutral-400">Avg cycle</p><p class="text-sm font-semibold text-neutral-800">28 days</p></div>
+              <div><p class="text-xs text-neutral-400">Period day</p><p class="text-sm font-semibold text-rose-500">2 of 5</p></div>
+            </div>
+          </div>
+          <div class="mx-5 mb-8">
+            <button class="w-full py-3 rounded-xl border border-rose-200 text-sm text-rose-600 bg-rose-50">End period</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone 3: Import review -->
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Import Review · 3 cycles shown</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-6 pb-4">
+            <button class="text-neutral-400 text-sm">← Back</button>
+            <span class="text-sm font-semibold text-neutral-900">Review import</span>
+            <div class="w-8"></div>
+          </div>
+          <div class="px-5 mb-4">
+            <p class="text-xs text-neutral-500">12 cycles parsed from Apple Health. Review and edit before importing.</p>
+          </div>
+          <!-- Table -->
+          <div class="px-5 overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-neutral-200">
+                  <th class="text-left py-2 pr-3 text-neutral-400 font-medium">Start</th>
+                  <th class="text-left py-2 pr-3 text-neutral-400 font-medium">Period</th>
+                  <th class="text-left py-2 pr-3 text-neutral-400 font-medium">Length</th>
+                  <th class="text-left py-2 pr-3 text-neutral-400 font-medium">Status</th>
+                  <th class="py-2"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-neutral-100">
+                  <td class="py-3 pr-3 text-neutral-800 font-medium">4 Mar</td>
+                  <td class="py-3 pr-3"><input type="number" value="5" class="w-10 border border-neutral-300 rounded px-1 py-0.5 text-xs text-center"/></td>
+                  <td class="py-3 pr-3 text-neutral-500">—</td>
+                  <td class="py-3 pr-3"><span class="px-2 py-0.5 rounded-full text-xs bg-amber-100 text-amber-700 font-medium">Ongoing</span></td>
+                  <td class="py-3"><button class="text-neutral-300 hover:text-red-400">✕</button></td>
+                </tr>
+                <tr class="border-b border-neutral-100">
+                  <td class="py-3 pr-3 text-neutral-800 font-medium">4 Feb</td>
+                  <td class="py-3 pr-3"><input type="number" value="5" class="w-10 border border-neutral-300 rounded px-1 py-0.5 text-xs text-center"/></td>
+                  <td class="py-3 pr-3 text-neutral-500">28d</td>
+                  <td class="py-3 pr-3"><span class="px-2 py-0.5 rounded-full text-xs bg-green-100 text-green-700 font-medium">Complete</span></td>
+                  <td class="py-3"><button class="text-neutral-300 hover:text-red-400">✕</button></td>
+                </tr>
+                <tr class="border-b border-neutral-100">
+                  <td class="py-3 pr-3 text-neutral-800 font-medium">7 Jan</td>
+                  <td class="py-3 pr-3"><input type="number" value="7" class="w-10 border border-rose-300 rounded px-1 py-0.5 text-xs text-center ring-1 ring-rose-300"/></td>
+                  <td class="py-3 pr-3 text-neutral-500">28d</td>
+                  <td class="py-3 pr-3"><span class="px-2 py-0.5 rounded-full text-xs bg-green-100 text-green-700 font-medium">Complete</span></td>
+                  <td class="py-3"><button class="text-neutral-300 hover:text-red-400">✕</button></td>
+                </tr>
+                <tr class="text-neutral-400 text-xs">
+                  <td colspan="5" class="py-2">+ 9 more rows…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-5 mt-6 mb-8 flex gap-3">
+            <button class="flex-1 py-3 rounded-xl bg-neutral-900 text-white text-sm font-medium">Confirm import</button>
+            <button class="px-4 py-3 rounded-xl border border-neutral-300 text-sm text-neutral-600">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full mt-4">
+      <div class="bg-white rounded-2xl border border-neutral-200 p-5 max-w-2xl">
+        <h3 class="font-semibold text-neutral-800 mb-2">Direction A — Wheel Hero</h3>
+        <p class="text-sm text-neutral-600">PhaseWheel dominates the top half. Phase name + day below. Action card uses phase color as tint. Timeline pills show all 4 phases with current highlighted. Clean, spacious, one column. The wheel does the emotional work.</p>
+        <p class="text-xs text-neutral-400 mt-2">Best for: users who are visually oriented and want to "feel" their cycle position at a glance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DIRECTION B: Phase Name Hero ===================== -->
+  <div id="dir-B" class="dir-panel gap-8 flex-wrap">
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Luteal phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-6 pb-3">
+            <span class="text-lg font-semibold text-neutral-900">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+
+          <!-- Large phase name + day at top -->
+          <div class="px-5 pt-4 pb-5">
+            <div class="flex items-baseline gap-2 mb-1">
+              <h1 class="text-4xl font-bold text-neutral-900">Luteal</h1>
+              <button class="w-5 h-5 rounded-full border border-neutral-300 text-neutral-400 text-xs flex items-center justify-center mb-1">?</button>
+            </div>
+            <p class="text-sm text-neutral-400">Day 18 · 10 days until next period</p>
+          </div>
+
+          <!-- Wheel small + right-aligned + timeline -->
+          <div class="px-5 flex items-center gap-4 mb-6">
+            <svg viewBox="0 0 200 200" width="80" height="80" style="flex-shrink:0">
+              <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#fda4af" opacity="0.6"/>
+              <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#6ee7b7" opacity="0.6"/>
+              <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#fcd34d" opacity="0.6"/>
+              <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#c4b5fd"/>
+              <circle cx="100" cy="100" r="50" fill="white"/>
+              <text x="100" y="107" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a" font-family="-apple-system,sans-serif">18</text>
+            </svg>
+            <div class="flex flex-col gap-1.5 flex-1">
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full" style="background:#fda4af"></div>
+                <span class="text-xs text-neutral-500">Menstrual · 5d</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full" style="background:#6ee7b7"></div>
+                <span class="text-xs text-neutral-500">Follicular · 9d</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full" style="background:#fcd34d"></div>
+                <span class="text-xs text-neutral-500">Ovulatory · 5d</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full ring-2 ring-violet-400" style="background:#c4b5fd"></div>
+                <span class="text-xs font-semibold text-neutral-800">Luteal · 9d ← now</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="mx-5 border-t border-neutral-100 mb-5"></div>
+
+          <!-- Action -->
+          <div class="px-5 mb-5">
+            <p class="text-xs font-medium text-neutral-400 uppercase tracking-wide mb-2">This week</p>
+            <p class="text-base text-neutral-800 leading-relaxed">Cut intense cardio — walk or stretch instead, and add dark chocolate or magnesium-rich foods to ease PMS.</p>
+          </div>
+
+          <!-- CTA -->
+          <div class="mx-5 mb-8">
+            <button class="w-full py-3 rounded-xl border border-neutral-200 text-sm text-neutral-600 bg-neutral-50">Start period</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Follicular phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-6 pb-3">
+            <span class="text-lg font-semibold text-neutral-900">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+          <div class="px-5 pt-4 pb-5">
+            <div class="flex items-baseline gap-2 mb-1">
+              <h1 class="text-4xl font-bold text-neutral-900">Follicular</h1>
+              <button class="w-5 h-5 rounded-full border border-neutral-300 text-neutral-400 text-xs flex items-center justify-center mb-1">?</button>
+            </div>
+            <p class="text-sm text-neutral-400">Day 8 · Building energy</p>
+          </div>
+          <div class="px-5 flex items-center gap-4 mb-6">
+            <svg viewBox="0 0 200 200" width="80" height="80" style="flex-shrink:0">
+              <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#fda4af" opacity="0.4"/>
+              <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#6ee7b7"/>
+              <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#fcd34d" opacity="0.4"/>
+              <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#c4b5fd" opacity="0.4"/>
+              <circle cx="100" cy="100" r="50" fill="white"/>
+              <text x="100" y="107" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a" font-family="-apple-system,sans-serif">8</text>
+            </svg>
+            <div class="flex flex-col gap-1.5 flex-1">
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full" style="background:#fda4af;opacity:0.4"></div>
+                <span class="text-xs text-neutral-400">Menstrual</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full ring-2 ring-emerald-400" style="background:#6ee7b7"></div>
+                <span class="text-xs font-semibold text-neutral-800">Follicular ← now</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full" style="background:#fcd34d;opacity:0.4"></div>
+                <span class="text-xs text-neutral-400">Ovulatory</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full" style="background:#c4b5fd;opacity:0.4"></div>
+                <span class="text-xs text-neutral-400">Luteal</span>
+              </div>
+            </div>
+          </div>
+          <div class="mx-5 border-t border-neutral-100 mb-5"></div>
+          <div class="px-5 mb-5">
+            <p class="text-xs font-medium text-neutral-400 uppercase tracking-wide mb-2">This week</p>
+            <p class="text-base text-neutral-800 leading-relaxed">Great time for strength training — your energy is rising. Add protein-rich meals to support muscle recovery.</p>
+          </div>
+          <div class="mx-5 mb-8">
+            <button class="w-full py-3 rounded-xl border border-neutral-200 text-sm text-neutral-600 bg-neutral-50">Start period</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full mt-4">
+      <div class="bg-white rounded-2xl border border-neutral-200 p-5 max-w-2xl">
+        <h3 class="font-semibold text-neutral-800 mb-2">Direction B — Phase Name Hero</h3>
+        <p class="text-sm text-neutral-600">Phase name is the largest element on screen (4xl bold). The wheel is smaller and paired with a phase legend. Action sits below a divider. More text-forward — users who want to read, not just scan visually.</p>
+        <p class="text-xs text-neutral-400 mt-2">Best for: users who identify with the phase name and want context at a glance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DIRECTION C: Compact Card ===================== -->
+  <div id="dir-C" class="dir-panel gap-8 flex-wrap">
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Luteal phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-6 pb-5">
+            <span class="text-lg font-semibold text-neutral-900">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+
+          <!-- Phase card — horizontal compact -->
+          <div class="mx-5 mb-4 p-4 rounded-2xl" style="background:linear-gradient(135deg,#ede9fe,#f5f3ff)">
+            <div class="flex items-center gap-4">
+              <svg viewBox="0 0 200 200" width="70" height="70" style="flex-shrink:0">
+                <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#fda4af" opacity="0.5"/>
+                <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#6ee7b7" opacity="0.5"/>
+                <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#fcd34d" opacity="0.5"/>
+                <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#a78bfa"/>
+                <circle cx="100" cy="100" r="50" fill="white"/>
+                <text x="100" y="107" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a" font-family="-apple-system,sans-serif">18</text>
+              </svg>
+              <div>
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="text-xl font-bold text-neutral-900">Luteal</span>
+                  <button class="w-4 h-4 rounded-full border border-neutral-300 text-neutral-400 text-xs flex items-center justify-center" style="font-size:9px">?</button>
+                </div>
+                <p class="text-xs text-neutral-500 mb-2">Day 18 of 28</p>
+                <div class="flex gap-1">
+                  <div class="w-5 h-1.5 rounded-full" style="background:#fda4af"></div>
+                  <div class="w-9 h-1.5 rounded-full" style="background:#6ee7b7"></div>
+                  <div class="w-5 h-1.5 rounded-full" style="background:#fcd34d"></div>
+                  <div class="w-9 h-1.5 rounded-full bg-violet-400 ring-1 ring-violet-500"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action card -->
+          <div class="mx-5 mb-4 p-4 rounded-2xl bg-white border border-neutral-200">
+            <p class="text-xs font-medium text-neutral-400 uppercase tracking-wide mb-2">This week</p>
+            <p class="text-base text-neutral-800 leading-relaxed">Cut intense cardio — walk or stretch instead, and add dark chocolate or magnesium-rich foods to ease PMS.</p>
+          </div>
+
+          <!-- Quick action -->
+          <div class="mx-5 mb-4">
+            <button class="w-full py-3 rounded-xl border border-neutral-200 text-sm text-neutral-600 bg-white">Start period</button>
+          </div>
+
+          <!-- Insights row -->
+          <div class="mx-5 mb-5 flex gap-3">
+            <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-200">
+              <p class="text-xs text-neutral-400 mb-0.5">Avg cycle</p>
+              <p class="text-sm font-semibold text-neutral-800">28 days</p>
+            </div>
+            <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-200">
+              <p class="text-xs text-neutral-400 mb-0.5">Next period</p>
+              <p class="text-sm font-semibold text-neutral-800">10 days</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Ovulatory phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-6 pb-5">
+            <span class="text-lg font-semibold text-neutral-900">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+          <div class="mx-5 mb-4 p-4 rounded-2xl" style="background:linear-gradient(135deg,#fef9c3,#fffbeb)">
+            <div class="flex items-center gap-4">
+              <svg viewBox="0 0 200 200" width="70" height="70" style="flex-shrink:0">
+                <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#fda4af" opacity="0.4"/>
+                <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#6ee7b7" opacity="0.4"/>
+                <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#fbbf24"/>
+                <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#c4b5fd" opacity="0.4"/>
+                <circle cx="100" cy="100" r="50" fill="white"/>
+                <text x="100" y="107" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a" font-family="-apple-system,sans-serif">14</text>
+              </svg>
+              <div>
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="text-xl font-bold text-neutral-900">Ovulatory</span>
+                  <button class="w-4 h-4 rounded-full border border-neutral-300 text-neutral-400 text-xs flex items-center justify-center" style="font-size:9px">?</button>
+                </div>
+                <p class="text-xs text-neutral-500 mb-2">Day 14 of 28</p>
+                <div class="flex gap-1">
+                  <div class="w-5 h-1.5 rounded-full" style="background:#fda4af;opacity:0.4"></div>
+                  <div class="w-9 h-1.5 rounded-full" style="background:#6ee7b7;opacity:0.4"></div>
+                  <div class="w-5 h-1.5 rounded-full bg-amber-400 ring-1 ring-amber-500"></div>
+                  <div class="w-9 h-1.5 rounded-full" style="background:#c4b5fd;opacity:0.4"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mx-5 mb-4 p-4 rounded-2xl bg-white border border-neutral-200">
+            <p class="text-xs font-medium text-neutral-400 uppercase tracking-wide mb-2">This week</p>
+            <p class="text-base text-neutral-800 leading-relaxed">Peak energy — try HIIT or group fitness. Eat antioxidant-rich foods like berries and leafy greens to support ovulation.</p>
+          </div>
+          <div class="mx-5 mb-4">
+            <button class="w-full py-3 rounded-xl border border-neutral-200 text-sm text-neutral-600 bg-white">Start period</button>
+          </div>
+          <div class="mx-5 mb-5 flex gap-3">
+            <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-200">
+              <p class="text-xs text-neutral-400 mb-0.5">Avg cycle</p>
+              <p class="text-sm font-semibold text-neutral-800">28 days</p>
+            </div>
+            <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-200">
+              <p class="text-xs text-neutral-400 mb-0.5">Next period</p>
+              <p class="text-sm font-semibold text-neutral-800">14 days</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full mt-4">
+      <div class="bg-white rounded-2xl border border-neutral-200 p-5 max-w-2xl">
+        <h3 class="font-semibold text-neutral-800 mb-2">Direction C — Compact Card</h3>
+        <p class="text-sm text-neutral-600">Phase card is compact and horizontal — wheel small, name medium, mini progress bar. Action, CTA, and insights all visible without scrolling on most phones. The phase card background tints with the phase color for warmth without loudness.</p>
+        <p class="text-xs text-neutral-400 mt-2">Best for: users who want everything above the fold. Most information-dense direction.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DIRECTION D: Action Hero ===================== -->
+  <!-- Edits applied: no chips, desaturated wheel (-20% sat), no wheel number, card bg = active phase fill, neutral-900→gray-800 -->
+  <!--
+    Desaturated phase fills (-20% saturation):
+      Menstrual:  #fda4af (HSL 350°,94%,82%) → #f2b3bc (HSL 350°,74%,82%)
+      Follicular: #6ee7b7 (HSL 155°,71%,67%) → #88d5ad (HSL 155°,51%,67%)
+      Ovulatory:  #fcd34d (HSL  45°,97%,64%) → #f0ce6a (HSL  45°,77%,64%)
+      Luteal:     #a78bfa (HSL 261°,92%,76%) → #b5a4ef (HSL 261°,72%,76%)
+  -->
+  <div id="dir-D" class="dir-panel gap-8 flex-wrap">
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Luteal phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-6 pb-3">
+            <span class="text-lg font-semibold text-gray-800">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+
+          <!-- Phase context row: small wheel (no number) + name/day -->
+          <div class="px-5 flex items-center gap-3 mb-5 mt-2">
+            <svg viewBox="0 0 200 200" width="52" height="52" style="flex-shrink:0">
+              <!-- Desaturated colors, no number, inactive segments at 0.55 opacity -->
+              <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#f2b3bc" opacity="0.55"/>
+              <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#88d5ad" opacity="0.55"/>
+              <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#f0ce6a" opacity="0.55"/>
+              <!-- Luteal: active, full desaturated fill -->
+              <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#b5a4ef"/>
+              <circle cx="100" cy="100" r="50" fill="white"/>
+            </svg>
+            <div>
+              <div class="flex items-center gap-1">
+                <span class="text-base font-semibold text-gray-800">Luteal · Day 18</span>
+                <button class="w-4 h-4 rounded-full border border-neutral-300 text-neutral-400 flex items-center justify-center" style="font-size:9px">?</button>
+              </div>
+              <p class="text-xs text-neutral-400">10 days until next period</p>
+            </div>
+          </div>
+
+          <!-- BIG action card — bg = active phase fill (desaturated Luteal #b5a4ef) -->
+          <div class="mx-5 mb-5 p-5 rounded-2xl" style="background:#b5a4ef;">
+            <p class="text-xs font-medium uppercase tracking-wide mb-3" style="color:#4c3d8a;">This week</p>
+            <p class="text-lg leading-relaxed text-gray-800">Cut intense cardio — walk or stretch instead, and add dark chocolate or magnesium-rich foods to ease PMS.</p>
+          </div>
+
+          <!-- CTA + insights (no chips) -->
+          <div class="mx-5 mb-4">
+            <button class="w-full py-3 rounded-xl border border-neutral-200 text-sm text-neutral-600 bg-white">Start period</button>
+          </div>
+          <div class="mx-5 mb-8 flex gap-3">
+            <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+              <p class="text-xs text-neutral-400 mb-0.5">Avg cycle</p>
+              <p class="text-sm font-semibold text-gray-800">28 days</p>
+            </div>
+            <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+              <p class="text-xs text-neutral-400 mb-0.5">Next period</p>
+              <p class="text-sm font-semibold text-gray-800">10 days</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menstrual phase variant -->
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Menstrual phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-6 pb-3">
+            <span class="text-lg font-semibold text-gray-800">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+          <div class="px-5 flex items-center gap-3 mb-5 mt-2">
+            <svg viewBox="0 0 200 200" width="52" height="52" style="flex-shrink:0">
+              <!-- Menstrual: active -->
+              <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#f2b3bc"/>
+              <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#88d5ad" opacity="0.55"/>
+              <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#f0ce6a" opacity="0.55"/>
+              <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#b5a4ef" opacity="0.55"/>
+              <circle cx="100" cy="100" r="50" fill="white"/>
+            </svg>
+            <div>
+              <div class="flex items-center gap-1">
+                <span class="text-base font-semibold text-gray-800">Menstrual · Day 2</span>
+                <button class="w-4 h-4 rounded-full border border-neutral-300 text-neutral-400 flex items-center justify-center" style="font-size:9px">?</button>
+              </div>
+              <p class="text-xs text-neutral-400">Period day 2 of 5</p>
+            </div>
+          </div>
+          <!-- Card bg = desaturated Menstrual fill #f2b3bc -->
+          <div class="mx-5 mb-5 p-5 rounded-2xl" style="background:#f2b3bc;">
+            <p class="text-xs font-medium uppercase tracking-wide mb-3" style="color:#7f2d38;">This week</p>
+            <p class="text-lg leading-relaxed text-gray-800">Rest and eat iron-rich foods like lentils or spinach — light walking is fine, skip HIIT.</p>
+          </div>
+          <div class="mx-5 mb-4">
+            <button class="w-full py-3 rounded-xl border border-neutral-200 text-sm text-neutral-600 bg-white">End period</button>
+          </div>
+          <div class="mx-5 mb-8 flex gap-3">
+            <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+              <p class="text-xs text-neutral-400 mb-0.5">Avg cycle</p>
+              <p class="text-sm font-semibold text-gray-800">28 days</p>
+            </div>
+            <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+              <p class="text-xs text-neutral-400 mb-0.5">Period</p>
+              <p class="text-sm font-semibold text-gray-800">Day 2 of 5</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Follicular phase variant -->
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Follicular phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-6 pb-3">
+            <span class="text-lg font-semibold text-gray-800">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+          <div class="px-5 flex items-center gap-3 mb-5 mt-2">
+            <svg viewBox="0 0 200 200" width="52" height="52" style="flex-shrink:0">
+              <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#f2b3bc" opacity="0.55"/>
+              <!-- Follicular: active -->
+              <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#88d5ad"/>
+              <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#f0ce6a" opacity="0.55"/>
+              <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#b5a4ef" opacity="0.55"/>
+              <circle cx="100" cy="100" r="50" fill="white"/>
+            </svg>
+            <div>
+              <div class="flex items-center gap-1">
+                <span class="text-base font-semibold text-gray-800">Follicular · Day 8</span>
+                <button class="w-4 h-4 rounded-full border border-neutral-300 text-neutral-400 flex items-center justify-center" style="font-size:9px">?</button>
+              </div>
+              <p class="text-xs text-neutral-400">Energy rising</p>
+            </div>
+          </div>
+          <!-- Card bg = desaturated Follicular fill #88d5ad -->
+          <div class="mx-5 mb-5 p-5 rounded-2xl" style="background:#88d5ad;">
+            <p class="text-xs font-medium uppercase tracking-wide mb-3" style="color:#1a5c42;">This week</p>
+            <p class="text-lg leading-relaxed text-gray-800">Great time for strength training — your energy is rising. Add protein-rich meals to support muscle recovery.</p>
+          </div>
+          <div class="mx-5 mb-4">
+            <button class="w-full py-3 rounded-xl border border-neutral-200 text-sm text-neutral-600 bg-white">Start period</button>
+          </div>
+          <div class="mx-5 mb-8 flex gap-3">
+            <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+              <p class="text-xs text-neutral-400 mb-0.5">Avg cycle</p>
+              <p class="text-sm font-semibold text-gray-800">28 days</p>
+            </div>
+            <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+              <p class="text-xs text-neutral-400 mb-0.5">Next period</p>
+              <p class="text-sm font-semibold text-gray-800">20 days</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full mt-4">
+      <div class="bg-white rounded-2xl border border-neutral-200 p-5 max-w-2xl">
+        <h3 class="font-semibold text-neutral-800 mb-2">Direction D — Action Hero (revised)</h3>
+        <p class="text-sm text-neutral-600">Phase context row: small wheel (desaturated colors, no center number) + phase name/day. No chips. Weekly action card takes the full active phase fill color as background. Gray-800 text throughout. Each phase variant shows the card color shifting with the cycle.</p>
+        <p class="text-xs text-neutral-400 mt-2">Chosen direction — pending further refinement.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DIRECTION E: Minimal List ===================== -->
+  <div id="dir-E" class="dir-panel gap-8 flex-wrap">
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Luteal phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-6 pb-5">
+            <span class="text-lg font-semibold text-neutral-900">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+
+          <!-- Minimal phase indicator — just text + color dot -->
+          <div class="px-5 mb-8">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-3 h-3 rounded-full bg-violet-400"></div>
+              <span class="text-xs text-neutral-400 uppercase tracking-widest font-medium">Luteal phase · Day 18</span>
+              <button class="w-4 h-4 rounded-full border border-neutral-200 text-neutral-400 flex items-center justify-center" style="font-size:9px">?</button>
+            </div>
+            <!-- Progress bar -->
+            <div class="flex gap-0.5 mt-2">
+              <div class="h-1 rounded-full" style="width:18%;background:#fda4af"></div>
+              <div class="h-1 rounded-full" style="width:32%;background:#6ee7b7"></div>
+              <div class="h-1 rounded-full" style="width:18%;background:#fcd34d"></div>
+              <div class="h-1 rounded-full flex-1 bg-violet-400 ring-1 ring-violet-500"></div>
+            </div>
+          </div>
+
+          <!-- Action — very clean -->
+          <div class="px-5 mb-8">
+            <p class="text-xs text-neutral-400 uppercase tracking-widest font-medium mb-3">This week</p>
+            <p class="text-xl text-neutral-900 leading-snug font-light">Cut intense cardio — walk or stretch instead, and add dark chocolate or magnesium-rich foods to ease PMS.</p>
+          </div>
+
+          <div class="mx-5 border-t border-neutral-100 mb-5"></div>
+
+          <!-- Minimal insights -->
+          <div class="px-5 mb-5">
+            <div class="flex justify-between items-center py-2.5 border-b border-neutral-100">
+              <span class="text-sm text-neutral-500">Average cycle</span>
+              <span class="text-sm text-neutral-800 font-medium">28 days</span>
+            </div>
+            <div class="flex justify-between items-center py-2.5">
+              <span class="text-sm text-neutral-500">Next period</span>
+              <span class="text-sm text-neutral-800 font-medium">in 10 days</span>
+            </div>
+          </div>
+
+          <div class="mx-5 mb-8">
+            <button class="w-full py-3 rounded-xl border border-neutral-200 text-sm text-neutral-600 bg-white">Start period</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full mt-4">
+      <div class="bg-white rounded-2xl border border-neutral-200 p-5 max-w-2xl">
+        <h3 class="font-semibold text-neutral-800 mb-2">Direction E — Minimal / Text Forward</h3>
+        <p class="text-sm text-neutral-600">No PhaseWheel — replaced with a small color dot + phase name + a thin horizontal progress bar. Maximum whitespace. The recommendation is in extra-large light-weight type. Very calm and editorial. The most minimal direction.</p>
+        <p class="text-xs text-neutral-400 mt-2">Best for: users who want zero visual noise. Loses the PhaseWheel visual identity — use only if wheel is not considered essential.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DIRECTION F: Split Panel ===================== -->
+  <div id="dir-F" class="dir-panel gap-8 flex-wrap">
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Luteal phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-5 pb-0">
+            <span class="text-lg font-semibold text-neutral-900">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+
+          <!-- Top half: phase panel with tinted bg -->
+          <div class="px-5 pt-5 pb-6" style="background:linear-gradient(180deg,#ede9fe 0%,#f5f3ff 100%)">
+            <div class="flex flex-col items-center">
+              <svg viewBox="0 0 200 200" width="140" height="140">
+                <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#fda4af" opacity="0.6"/>
+                <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#6ee7b7" opacity="0.6"/>
+                <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#fcd34d" opacity="0.6"/>
+                <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#a78bfa"/>
+                <circle cx="100" cy="100" r="50" fill="white" fill-opacity="0.9"/>
+                <text x="100" y="95" text-anchor="middle" font-size="11" fill="#6b7280" font-family="-apple-system,sans-serif">Day</text>
+                <text x="100" y="115" text-anchor="middle" font-size="26" font-weight="600" fill="#1a1a1a" font-family="-apple-system,sans-serif">18</text>
+              </svg>
+              <div class="flex items-center gap-2 mt-2">
+                <span class="text-lg font-semibold text-neutral-900">Luteal</span>
+                <button class="w-5 h-5 rounded-full border border-neutral-400 text-neutral-500 text-xs flex items-center justify-center">?</button>
+              </div>
+              <p class="text-xs text-neutral-500 mt-0.5">10 days until next period</p>
+            </div>
+          </div>
+
+          <!-- Bottom half: white action panel -->
+          <div class="bg-white px-5 pt-5 pb-5">
+            <!-- Timeline pills -->
+            <div class="flex gap-1.5 mb-5">
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#fda4af;color:#9f1239;">M</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#6ee7b7;color:#065f46;">F</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#fcd34d;color:#78350f;">O</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs font-semibold border-2" style="background:#c4b5fd;color:#4c1d95;border-color:#a78bfa;">L</div>
+            </div>
+
+            <p class="text-xs text-neutral-400 uppercase tracking-wide mb-2">This week</p>
+            <p class="text-base text-neutral-800 leading-relaxed mb-5">Cut intense cardio — walk or stretch instead, and add dark chocolate or magnesium-rich foods to ease PMS.</p>
+
+            <button class="w-full py-3 rounded-xl border border-neutral-200 text-sm text-neutral-600 bg-neutral-50 mb-4">Start period</button>
+
+            <div class="flex gap-3">
+              <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+                <p class="text-xs text-neutral-400 mb-0.5">Avg cycle</p>
+                <p class="text-sm font-semibold text-neutral-800">28 days</p>
+              </div>
+              <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+                <p class="text-xs text-neutral-400 mb-0.5">Next period</p>
+                <p class="text-sm font-semibold text-neutral-800">10 days</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-xs text-neutral-400 mb-3 font-medium uppercase tracking-wider">Dashboard · Follicular phase</p>
+      <div class="phone">
+        <div class="phone-inner">
+          <div class="flex items-center justify-between px-5 pt-5 pb-0">
+            <span class="text-lg font-semibold text-neutral-900">whealth</span>
+            <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-600 font-medium">JL</div>
+          </div>
+          <div class="px-5 pt-5 pb-6" style="background:linear-gradient(180deg,#d1fae5 0%,#ecfdf5 100%)">
+            <div class="flex flex-col items-center">
+              <svg viewBox="0 0 200 200" width="140" height="140">
+                <path d="M100,100 L100,20 A80,80 0 0,1 162.4,60 Z" fill="#fda4af" opacity="0.4"/>
+                <path d="M100,100 L162.4,60 A80,80 0 0,1 162.4,140 Z" fill="#34d399"/>
+                <path d="M100,100 L162.4,140 A80,80 0 0,1 100,180 Z" fill="#fcd34d" opacity="0.4"/>
+                <path d="M100,100 L100,180 A80,80 0 1,1 100,20 Z" fill="#c4b5fd" opacity="0.4"/>
+                <circle cx="100" cy="100" r="50" fill="white" fill-opacity="0.9"/>
+                <text x="100" y="95" text-anchor="middle" font-size="11" fill="#6b7280" font-family="-apple-system,sans-serif">Day</text>
+                <text x="100" y="115" text-anchor="middle" font-size="26" font-weight="600" fill="#1a1a1a" font-family="-apple-system,sans-serif">8</text>
+              </svg>
+              <div class="flex items-center gap-2 mt-2">
+                <span class="text-lg font-semibold text-neutral-900">Follicular</span>
+                <button class="w-5 h-5 rounded-full border border-neutral-400 text-neutral-500 text-xs flex items-center justify-center">?</button>
+              </div>
+              <p class="text-xs text-neutral-500 mt-0.5">Day 8 · energy rising</p>
+            </div>
+          </div>
+          <div class="bg-white px-5 pt-5 pb-5">
+            <div class="flex gap-1.5 mb-5">
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#fda4af;color:#9f1239;opacity:0.5">M</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs font-semibold border-2" style="background:#6ee7b7;color:#065f46;border-color:#34d399;">F</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#fcd34d;color:#78350f;opacity:0.5">O</div>
+              <div class="flex-1 py-1.5 rounded-full text-center text-xs" style="background:#c4b5fd;color:#4c1d95;opacity:0.5">L</div>
+            </div>
+            <p class="text-xs text-neutral-400 uppercase tracking-wide mb-2">This week</p>
+            <p class="text-base text-neutral-800 leading-relaxed mb-5">Great time for strength training — your energy is rising. Add protein-rich meals to support muscle recovery.</p>
+            <button class="w-full py-3 rounded-xl border border-neutral-200 text-sm text-neutral-600 bg-neutral-50 mb-4">Start period</button>
+            <div class="flex gap-3">
+              <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+                <p class="text-xs text-neutral-400 mb-0.5">Avg cycle</p>
+                <p class="text-sm font-semibold text-neutral-800">28 days</p>
+              </div>
+              <div class="flex-1 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+                <p class="text-xs text-neutral-400 mb-0.5">Next period</p>
+                <p class="text-sm font-semibold text-neutral-800">20 days</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full mt-4">
+      <div class="bg-white rounded-2xl border border-neutral-200 p-5 max-w-2xl">
+        <h3 class="font-semibold text-neutral-800 mb-2">Direction F — Split Panel</h3>
+        <p class="text-sm text-neutral-600">Screen splits: top half is a phase-tinted zone with centered PhaseWheel; bottom half is clean white with the action and tracking. The phase color floods the top half background, changing with each phase — the most visually distinct between phases. Bold, warm feel.</p>
+        <p class="text-xs text-neutral-400 mt-2">Best for: users who want a strong visual identity per phase — each phase "feels" different when they open the app.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showDir(id) {
+      // Hide all panels
+      document.querySelectorAll('.dir-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.dir-tab').forEach(t => {
+        t.classList.remove('active');
+        t.classList.add('bg-white');
+      });
+      // Show selected
+      document.getElementById('dir-' + id).classList.add('active');
+      // Update tab
+      const tabs = document.querySelectorAll('.dir-tab');
+      tabs.forEach(t => {
+        if (t.textContent.trim().startsWith(id + ' ')) {
+          t.classList.add('active');
+          t.classList.remove('bg-white');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
